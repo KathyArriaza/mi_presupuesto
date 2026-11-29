@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  /* Campos de formulario con el fondo del tema (claro u oscuro) */
+  input, select, textarea {
+    @apply bg-card;
+  }
+  /* En iPhone los campos de fecha tienen un ancho mínimo propio y se montan sobre el de al
+     lado en las rejillas de dos columnas */
+  input[type="date"], input[type="month"] {
+    min-width: 0;
+  }
+  .grid > * {
+    min-width: 0;
+  }
+  @supports (-webkit-touch-callout: none) {
+    input[type="date"], input[type="month"] {
+      -webkit-appearance: none;
+      appearance: none;
+      min-height: 2.75rem;
+    }
+  }
+}
